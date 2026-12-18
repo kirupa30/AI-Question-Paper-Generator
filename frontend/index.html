@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Question Paper Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Question Paper Generator</h1>
+        <p>Generate question papers using Gemini AI</p>
+
+        <form id="questionForm">
+
+            <!-- Subject Name -->
+            <label for="subject">Subject Name</label>
+            <input
+                type="text"
+                id="subject"
+                placeholder="Enter subject name"
+                required
+            >
+
+            <!-- Topic -->
+            <label for="topic">Topic</label>
+            <input
+                type="text"
+                id="topic"
+                placeholder="Enter topic"
+                required
+            >
+
+            <!-- Syllabus PDF Upload -->
+            <label for="syllabus_file">Upload Syllabus (PDF)</label>
+            <input
+                type="file"
+                id="syllabus_file"
+                accept=".pdf,application/pdf"
+                
+            >
+            <p class="file-info">
+                Upload your subject syllabus in PDF format.
+            </p>
+
+            <!-- Unit Selection -->
+            <label>Select Units</label>
+
+            <div id="unitSelection" class="unit-selection hidden">
+                <p>Select the units for question generation:</p>
+                <div id="unitList"></div>
+            </div>
+
+            <!-- Difficulty Level -->
+            <label for="difficulty">Difficulty Level</label>
+            <select id="difficulty" required>
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <!-- Total Questions -->
+            <label for="total_questions">Total Questions</label>
+            <input
+                type="number"
+                id="total_questions"
+                placeholder="Enter number of questions"
+                min="1"
+                max="50"
+                value="5"
+                required
+            >
+
+            <!-- Maximum Marks -->
+            <label for="maximum_marks">Maximum Marks</label>
+            <input
+                type="number"
+                id="maximum_marks"
+                placeholder="Enter maximum marks"
+                min="1"
+                value="25"
+                required
+            >
+
+            <!-- Exam Duration -->
+            <label for="exam_duration">Exam Duration (Hours)</label>
+            <input
+                type="number"
+                id="exam_duration"
+                placeholder="Example: 3"
+                min="0.5"
+                max="10"
+                step="0.5"
+                value="3"
+                required
+            >
+
+            <!-- Number of Sections -->
+            <label for="number_of_sections">Number of Sections</label>
+            <select id="number_of_sections" required>
+                <option value="1">1 Section</option>
+                <option value="2">2 Sections</option>
+                <option value="3" selected>3 Sections</option>
+                <option value="4">4 Sections</option>
+                <option value="5">5 Sections</option>
+            </select>
+
+            <!-- Question Type -->
+            <label for="question_type">Question Type</label>
+            <select id="question_type" required>
+                <option value="Mixed">Mixed (MCQ + Short + Long)</option>
+                <option value="MCQ">MCQ</option>
+                <option value="Short Answer">Short Answer</option>
+                <option value="Long Answer">Long Answer</option>
+            </select>
+
+            <!-- Generate Button -->
+            <button type="submit" id="generateBtn">
+                Generate Question Paper
+            </button>
+
+        </form>
+
+        <!-- Loading Message -->
+        <div id="loading" class="loading hidden">
+            Generating your question paper... Please wait.
+        </div>
+
+        <!-- Generated Result -->
+        <div id="result" class="result hidden">
+
+            <h2>Generated Question Paper</h2>
+
+            <!-- Verification -->
+            <div id="verification"></div>
+
+            <!-- Question Paper Output -->
+            <pre id="questionOutput"></pre>
+
+            <!-- Download Button -->
+            <button type="button" id="downloadPdf">
+                Download Question Paper as PDF
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
