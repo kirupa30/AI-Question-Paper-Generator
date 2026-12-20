@@ -70,7 +70,7 @@ document.getElementById("syllabus_file").addEventListener("change", async functi
 
     try {
 
-        const response = await fetch("http://127.0.0.1:5000/extract-units", {
+        const response = await fetch("https://ai-question-paper-generator-o488.onrender.com/extract-units", {
             method: "POST",
             body: formData
         });
@@ -153,7 +153,7 @@ form.addEventListener("submit", async function(event) {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:5000/generate", {
+        const response = await fetch("https://ai-question-paper-generator-o488.onrender.com/generate", {
             method: "POST",
             body: formData
         });
